@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple JS Counter</title>
+</head>
+<body>
+    <h1>Counter Example (Simple)</h1>
+    <p>Counter: <span id="counter"> 0 </span></p>
+    <button id="increment-btn">Increment</button>
+    <button id="reset-btn">Reset</button>
+</body>
+<script>
+    let count = 0;
+
+    const incrementCounter = document.getElementById("increment-btn");
+    const resetCounter = document.getElementById("reset-btn");
+
+    incrementCounter.addEventListener("click", function(){
+        count++;
+        document.getElementById("counter").innerText = count;
+        document.getElementById("counter").style.color = "red";
+        document.getElementById("counter").style.fontSize = "1.5rem";
+
+        if(count>5){
+            document.getElementsByTagName("body")[0].style.backgroundColor = "lightblue";
+            document.getElementsByTagName("h1")[0].innerText = "Counter is greater than 5!";
+        }
+    });
+
+    resetCounter.addEventListener("click", function(){
+        count = 0;
+        document.getElementById("counter").innerText = count;
+        document.getElementById("counter").style.color = "black";
+        
+    });
+
+
+    
+</script>
+</html>
